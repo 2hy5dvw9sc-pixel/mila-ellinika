@@ -4,6 +4,8 @@ A Greek speaking practice app in a single HTML file. Say a phrase, get a mark ou
 
 ## Features
 
+- Two modes with their own links: `#read` (words and phrases to read and hear, no microphone or download) and `#speak` (marked pronunciation)
+- "I know this" in Read, which switches on a building's lights. Kept apart from speaking marks
 - A Greek village: tap a building to choose a level, and its lights come on as you master phrases
 - 120 phrases across five CEFR levels, A1 to C1
 - A Latin-letter guide under each phrase, and a Greek alphabet to tap and hear
@@ -26,7 +28,9 @@ Then go to http://localhost:8000. The microphone needs `localhost` or an `https`
 ## Good to know
 
 - Speech recognition is the browser's own service, which may send audio to the browser's maker. Recordings stay in the page.
-- On iPhone, Safari's speech recognition can stop hearing. This version has no on-device listening, so use the keyboard box if that happens.
+- **On-device listening** (Settings; always on for iPhone and iPad, because Safari's own speech recognition can stop hearing): records you, then runs Whisper base (8-bit, via transformers.js) in the browser. About 90 MB from jsDelivr and Hugging Face, cached after the first load. No audio is uploaded. "Best" uses Whisper small, about 260 MB.
+  - **Experimental for Greek.** The method comes from Spreek Nederlands, where the cut-offs were measured on Dutch speakers. Here they are guesses, set more leniently, and have not been tested on Greek recordings. The cut-offs are in `fitGrade`, and the language check is in `check` inside `WORKER`.
+- At start-up the page checks the server for a newer version and loads it. **Change the `app-version` meta tag with every release**, or open copies won't update.
 - Progress is saved in the browser only.
 - Written feedback on situations works only when the page runs inside Claude. Elsewhere you compare with the example answer.
 - Marks are a practice guide, not an assessment. Phrases and pass marks are not official exam material. The Greek has not been checked by a native speaker.
